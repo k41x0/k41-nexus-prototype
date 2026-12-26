@@ -279,7 +279,8 @@ jobs:
       matrix:
         target:
           - { os: ubuntu-latest, label: linux }
-          - { os: macos-latest, label: macos }
+          # Pin an alternate ARM64 image: macos-latest jobs were cancelled before runner allocation.
+          - { os: macos-15, label: macos }
           - { os: windows-latest, label: windows }
         shard: [1, 2, 3]
     runs-on: ${{ matrix.target.os }}
