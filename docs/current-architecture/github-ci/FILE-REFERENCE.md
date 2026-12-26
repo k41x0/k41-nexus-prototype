@@ -82,3 +82,8 @@ All changes are SOURCE-VERIFIED from the remediation branch; no workflow run or 
 ## 2026-12-12 — GOV-EVIDENCE-RECON-001
 
 Historical main identity rows above corrected to the actual main tree. For corrected rows, line counts are omitted rather than borrowing remediation counts; remediation identities remain in the separate delta section. Main snapshot `9bae9d46d536674f0e66152a8836038b31819b32`; remediation `4d29e1654b0d6a7bd3dacf3773e02265ab0069a1`. No source review or execution repeated.
+
+
+## 2026-12-26 — PR #2 runner acquisition mitigation
+
+`.github/workflows/ci.yml` blob `674b7d465b4bfb4b4c1511ba9042ef626464b6d9` supersedes remediation blob `2fe25e0ce88cb75838729c58eb3da6d00db3613a` for this branch only. Matrix macOS runner label changes from `macos-latest` to `macos-15` with explanatory comment; three OSes × three shards and aggregate required gate retained. Previous exact-head CI passed Linux/Windows and CI/package smoke; macOS runner never allocated. New image execution remains OPEN; historical identities and closure gates retained. See evidence log for run metadata.
