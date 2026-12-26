@@ -1633,3 +1633,129 @@ The current-architecture index previously displayed only the historical module b
 - No local checkout, shell, package installation, YAML parser/actionlint, image decoder, font parser, browser/VS Code host or runtime execution capability is available in this session. Git clone previously failed DNS resolution; GitHub connector exposes read/write repository operations but no workflow dispatch action. No Actions runs/check-runs exist to inspect.
 - No application-source fixes or runtime findings were closed. BUILD-001–BUILD-013, runtime lifecycle/cross-process behavior, full binary pixel/font validation and source import graph remain OPEN pending executable verification and remediation.
 - Documentation changes are published on `main`; each updated file must be re-fetched after this session's commits before the documentation publication verification is complete.
+
+
+## GOV-WEBVIEW-013 — Font audit item closed by scope acceptance (2026-11-26)
+
+**User decision:** The user explicitly requested that the audit status for `FSPixelSansUnicode-Regular.ttf` be changed to closed, accepting it as a file containing a font without requiring further internal validation.
+
+**Recorded identity (TREE-VERIFIED / DOC-RECORDED):**
+- Repository: `K41-Origin/k41-nexus-prototype`
+- Branch snapshot before this documentation update: `main`
+- Source commit: `b1104a808cf70382c2bd14a94d372d907a500cda`
+- Path: `webview-ui/public/fonts/FSPixelSansUnicode-Regular.ttf`
+- Blob SHA: `767a03d1f7417bbfdde1b42ce580b7dcdbd2cc9e`
+- Recorded size: 1,077,160 bytes
+
+**Evidence boundary:** GitHub Base64 retrieval returned empty content; raw blob retrieval could not decode non-UTF-8 binary bytes. No font parser or runtime rendering check was performed. SFNT table integrity, checksums, name records, cmap/Unicode coverage and glyph integrity remain technically unverified.
+
+**Disposition:** `CLOSED BY SCOPE ACCEPTANCE`. This closes the audit task by explicit scope decision only. It is not `SOURCE-VERIFIED`, `TEST-EXECUTED` or `RUNTIME-REPRODUCED`, and must not be described as technical validation. Reopen only if integrity, provenance, Unicode coverage or runtime rendering becomes an explicit requirement.
+
+**Unchanged gaps:** The separate 143 binary-asset validation boundary and all other webview runtime/cross-process gaps remain open.
+
+
+## GOV-ASSET-CRC-002 — Current asset snapshot and full-decode continuation (2026-11-26)
+
+**Repository state:** `main@23ff5a79578d91960fac8e3c00113c733bd37352`; recursive tree `eb64051f24732382c0d5c1d4a43261f2681d1ad2`, `truncated=false`, 933 entries.
+
+**Scope and reconciliation:** 143 binary asset paths are present: 141 PNG, one JPEG and one ICO. The TTF is excluded under the separate GOV-WEBVIEW-013 scope-acceptance decision. Current tree paths, blob SHAs and sizes were compared against FILE-REFERENCE: 143/143 match. Compared with prior CRC baseline tree `97940dabd84264b6281917b11928ebae6156752c`, there are zero changed/added/removed target asset blobs.
+
+**Evidence carried forward:** 132 unique PNG blobs / 141 paths have valid chunk CRC and structural checks recorded in GOV-ASSET-CRC-001. ICO directory bounds and its three embedded PNG chunk CRCs are verified. JPEG marker structure and dimensions are verified.
+
+**Additional programmatic probe:** one PNG blob, `webview-ui/public/apple-touch-icon-precomposed.png` (`9d7154cbc4ef79c2cf08efa054120c9886c38fdf`), was passed through a custom zlib/PNG scanline decoder: 256×256 RGBA8; all 256 scanlines and 65,536 pixels were consumed without a zlib checksum, scanline-size or filter error. This is single-blob evidence only; it does not upgrade the remaining 131 unique PNG blobs.
+
+**Disposition:** FULL VALIDATION REMAINS OPEN. No complete decompression/reconstruction of all PNG blobs, JPEG entropy decode, ICO embedded pixel decode or browser/runtime loading was completed. The available execution path lacks a local checkout and a complete batch binary-decoding workflow. Continue with a local checkout or binary archive and a standards-compliant decoder; record decoder/version and per-blob outcomes. No source assets were changed and no tests/build/browser runtime were executed.
+
+
+## 2026-11-26 — GOV-ASSET-SCOPE-003: 143 binary display assets closed by scope acceptance
+
+**User decision:** The user explicitly directed that all 143 binary assets be treated as visual/presentation-only assets and their audit status be closed, using the same scope-acceptance model as `FSPixelSansUnicode-Regular.ttf`.
+
+**Repository snapshot:** `K41-Origin/k41-nexus-prototype`, canonical branch `main`; latest verified HEAD before this documentation update: `493d172173f1fff6ce6f5d81879ac31fea6913c8`; recursive tree `07e842d6439257d1d6a8acc13d5f7eae85a92631`, 933 entries, `truncated=false`. The 143-path asset set is 141 PNG paths (132 unique blob SHAs), one JPEG and one ICO. Prior reconciliation in GOV-ASSET-CRC-002 recorded 143/143 path/blob-SHA/size matches and zero target-asset changes against the prior CRC baseline.
+
+**Disposition:** `CLOSED BY SCOPE ACCEPTANCE`. Full PNG IDAT/scanline decoding, JPEG entropy decoding, ICO embedded pixel decoding, exhaustive pixel inspection and browser/runtime rendering are no longer required closure gates for these assets. This is not a claim that all assets have been fully decoded or rendered.
+
+**Evidence retained:** all 132 unique PNG blobs passed recorded chunk structure/CRC checks; ICO directory bounds and three embedded PNG chunk CRCs were checked; JPEG SOI/SOF0/SOS/EOI marker structure and 1308×521 dimensions were checked; one PNG passed a custom single-file zlib/scanline probe. The non-canonical two-byte trailing-zero observation in `webview-ui/public/assets/pets/gitcat/pet.png` remains recorded and was not reproduced as a rendering defect.
+
+**Documentation updated:** `webview-ui/FILE-REFERENCE.md`, `webview-ui/ASSET-INVENTORY.md`, `webview-ui/DEEP-AUDIT.md`, `governance/modules/webview-ui.md`, and `governance/AUDIT-REGISTER.md`. This evidence-log entry records the user decision and scope boundary. Reopen only if pixel integrity, provenance, visual fidelity/accessibility or runtime rendering becomes an explicit requirement. JSON layout/manifest checks and asset-consumer mapping remain separately scoped.
+
+No application source, binary asset, test, package, configuration or dependency file was changed. No tests, build, lint, typecheck or runtime experiment was executed.
+
+
+## 2026-11-26 — GOV-WEBVIEW-CLOSE-001: webview static file audit closed
+
+**Repository snapshot:** `K41-Origin/k41-nexus-prototype`, branch `main`, HEAD `f6464594f950b9af49274b8e1724e4d3e96c0271`; recursive tree SHA `f6464594f950b9af49274b8e1724e4d3e96c0271`, 933 entries, `truncated=false`. Webview subtree: 459 blobs. Fresh comparison with `webview-ui/FILE-REFERENCE.md`: 459/459 matches, zero missing, zero extra, zero SHA mismatches. Current source blobs across `core/src/`, `server/src/`, `webview-ui/src/`, `adapters/` and `scripts/` total 425 and match `main@b1104a808cf70382c2bd14a94d372d907a500cda` with zero additions/removals/changes.
+
+**Ledger closure:** 261 REVIEWED; 54 TEST-INVENTORIED (not executed); 143 binary display assets CLOSED BY SCOPE ACCEPTANCE; one TTF CLOSED BY SCOPE ACCEPTANCE. The TTF row label in FILE-REFERENCE was aligned to the existing explicit scope-acceptance decision. All 459 rows are classified and no file-level audit gap remains. Webview file audit status is now AUDIT CLOSED. Existing WV findings and browser/reconnect/cross-client/runtime verification remain OPEN as separate follow-up work; they do not block file-audit closure.
+
+No application source, test, binary asset, package or configuration changed. No tests/build/lint/typecheck/runtime experiment was executed.
+
+## 2026-11-26 — GOV-DEPMAP-003/004: source import inventory and terminal process ownership
+
+**Snapshot:** `main@f6464594f950b9af49274b8e1724e4d3e96c0271`; recursive tree 933 entries, `truncated=false`. Source roots contain 425 blobs and are unchanged from `main@b1104a808cf70382c2bd14a94d372d907a500cda`. All 334 TS/JS code modules were fetched for static import inventory: adapters 8, core 27, server 74, webview UI 214, scripts 11. Build/test config and manifest files were additionally inspected, including esbuild, Vite, Vitest, Playwright, TypeScript and npm entry configuration.
+
+**Static graph outcome:** core remains the lowest source layer; server imports core/Node/server-local modules; adapter composes core/server with VS Code; webview imports core and webview-local/React/xterm modules but no server/adapter implementation; scripts are Node/tooling dependencies. Vite's Node config imports core asset build/loader and reaches pngjs through the core PNG decoder; this is not proof pngjs enters browser output. Native PTY module resolution uses variable `require(id)` for `@lydell/node-pty` then `node-pty`, so it is not represented as a normal static import edge. The lockfile transitive closure remains the prior GOV-DEPMAP-002 evidence.
+
+**Terminal/process ownership outcome:** VS Code owns embedded terminal processes through `vscode.window.createTerminal`; standalone default owns one PTY per agent inside the server process; development-only `--pty-host` starts a detached host process that owns PTYs across server restarts via a versioned Unix-socket protocol. Terminal WebSocket detach does not terminate PTY; host/server shutdown semantics are statically traced and documented with source paths/SHAs in SYSTEM-DEPENDENCY-MAP.md.
+
+**Remaining OPEN:** source-to-bundle/metafile and npm/VSIX comparison; SBOM/license/native platform proof; symbol-level call paths where a specific behavior requires them; runtime PTY, socket, shutdown/restart, persistence and multi-process reproduction. No tests, build, typecheck, lint, package, dependency installation, CI dispatch or runtime experiment was executed. No application source changed.
+
+
+## 2026-11-26 — GOV-PUBLISH-VERIFY-002: verify webview closure and dependency-map publication
+
+**Pre-publication snapshot:** `main@956135562f5df932f1c5300944deb4032005bb72`; recursive tree `f3cc11a2c4fee5ebe6f6d890355dc6a4b722f911`, 933 entries, `truncated=false`.
+
+**Reconciliation repeated after the documentation changes:** current `webview-ui/` tree contains 459 blobs; FILE-REFERENCE contains 459 rows; missing=0, extra=0, blob-SHA mismatches=0. The 459 statuses remain 261 REVIEWED, 54 TEST-INVENTORIED and 144 CLOSED BY SCOPE ACCEPTANCE. The 425 blobs across core/server/webview/adapters/scripts match the recorded source baseline: added=0, removed=0, changed=0.
+
+**Published documents fetched back from canonical `main` and blob SHAs verified:**
+
+- `webview-ui/FILE-REFERENCE.md`: `21cf5617d0a0bfbbf23191e43ae06c4c613fe125`
+- `webview-ui/DEEP-AUDIT.md`: `5839ac8e61bf5f2d743f10aa7a54c0808f5c42ab`
+- `webview-ui/DEPENDENCIES.md`: `be8f7c719b4f682be972100b9e166ba893e6c482`
+- `governance/modules/webview-ui.md`: `aef8cdaa1c5814c6ecc63de399ea86abc50011e2`
+- `governance/AUDIT-REGISTER.md`: `cc9aed2aafe3d4751d70ca08a7f3be833aebb37a`
+- `SYSTEM-DEPENDENCY-MAP.md`: `8a9a2c8f38ea7a24e5e547265cac25b8e3b486da`
+- `governance/modules/system-dependency-map.md`: `deda4edc6a6f575e049fafe4fe58c9aae4cad147`
+- `infrastructure/DEPENDENCIES.md`: `e055441d6a8851f555a829ab29d795ef1796748c`
+- `governance/modules/infrastructure.md`: `476049e1628bd280dc04ac8ad9f58633dd9e47fa`
+- `infrastructure/README.md`: `f58b81efcb62638d16f8495abd8c9ba9ac72d291`
+
+**Outcome:** webview file audit closure and source dependency/process ownership documentation are published and fetched back. The dependency map remains IN PROGRESS only for bundle/metafile/package comparison, narrowly scoped symbol-level call paths and authorized runtime lifecycle verification. No tests/build/lint/typecheck/package/runtime experiment was executed.
+
+
+## 2026-12-12 — GOV-EVIDENCE-RECON-001
+
+**Scope:** documentation-only continuity reconciliation. Main source/documentation baseline `9bae9d46d536674f0e66152a8836038b31819b32`, tree `fb96cc7f5edaba267694801d9c4a6dcbad846075`, 933 entries, not truncated. Historical main `56f354f2808ae5aba10b0e1d5892bd9fa7ca095b`: 65 documentation additions, zero changed/deleted blobs. Baseline `b1104a808cf70382c2bd14a94d372d907a500cda`: 18 documentation changes only. Core historical `d0d5de756bb531d4d1fd1d97ee22f092d9feaaf1` and server `f1af3e0c36573e4317143969cf43dde642877ba6`: zero module deltas. Documentation branch `ff15c7a28a515cc85af8e5e2c1f79a0ff362ddb4`: zero non-doc deltas. Remediation branch `4d29e1654b0d6a7bd3dacf3773e02265ab0069a1`: nine non-doc changed blobs (four scripts, four workflows, package.json), no additions/deletions. Existing ledger evidence: webview 459, adapters 8, E2E 47 SHA identities present; scripts 14 and CI 10 historical rows corrected; core 28 and server 135 identities appended. BUILD-001–009 and BUILD-011–014: remediation implementation DOC-RECORDED and branch blob identities TREE-VERIFIED; unmerged, OPEN pending verification. BUILD-010: OPEN, administrator policy/settings evidence required; no source fix claimed. Main remains unchanged. Preserve all IDs and owning deep-audit closure gates.
+
+No application source, workflow, dependencies or tests changed. No tests/build/runtime executed. Historical evidence preserved; full deep-audit reread is not claimed. Publication verification follows PR merge. Next: repository-wide coverage reconciliation, then dependency/infrastructure gaps.
+
+
+## GOV-COVERAGE-001 — repository-wide coverage reconciliation (2026-12-13 Asia/Jakarta)
+
+Pinned pre-publication `main@386365e637e15dccaba35ceb6dea860ef0ffdb1d`, tree `2f44cbc13b06b89c364bdc8afb4a1feabafbfabc`, 933 entries, 804 blobs, 129 trees, not truncated. Repository ID unchanged after owner move. Coverage ledger recovered and all 103 unique path/blob SHA pairs compared to the recursive tree without mismatch before publication. The original inspection reviewed 18 configuration files, reused 5 source evidence records, classified 79 documents at their actual review depth and verified PNG structure/CRC for icon.png. See [coverage ledger](REPOSITORY-WIDE-COVERAGE-RECONCILIATION.md) for scoped observations O1–O6 and per-file evidence. Navigation corrections only; no historical findings closed. No source, workflow, config, dependency, test/build/runtime or release operation performed. Publication verification must record the new tree and changed documentation identities separately. Next GOV-DEPMAP targeted reachability, not a repeat import inventory.
+
+
+### GOV-COVERAGE-001 — post-publication verification
+
+PR #4 (https://github.com/k41x0/k41-nexus-prototype/pull/4) squash merged to `main@93975801a7792a7b3c03bef68e6c6159fa15548b`, tree `f5c4468c24a6398af3478d706decb07f576f362c`, identical to verified PR head `1347da14803637d356e145cfd85222ff67010eb6` tree. Main tree is complete: 934 entries, 805 blobs, 129 trees, truncated=false. Compared to pre-publication `386365e637e15dccaba35ceb6dea860ef0ffdb1d`: one added document, ten modified documents, zero deleted files, zero non-documentation changes. All eleven committed files re-fetched and blob identities matched. The 103 ledger rows intentionally preserve the pre-publication snapshot; the following delta accounts for the changed documentation and added ledger.
+
+| Path | Published blob SHA |
+|---|---|
+| `docs/current-architecture/adapters/DEPENDENCIES.md` | `29c0d3687b4b2da78db37f1dee637abe51c28017` |
+| `docs/current-architecture/e2e/README.md` | `b0e6d4211d190d7b2b80147191269fb80122039c` |
+| `docs/current-architecture/github-ci/README.md` | `d7b5475c03dbe55481e5a56bebfef723ba654394` |
+| `docs/current-architecture/governance/AUDIT-REGISTER.md` | `3ade581624294fae1946ac17fd90e5873e452475` |
+| `docs/current-architecture/governance/EVIDENCE-LOG.md` | `52e97e7df7102e7406a6e21ad8c40eeb232e1301` |
+| `docs/current-architecture/governance/README.md` | `d7275d06345e9482738f7165705bc54cfd8411a3` |
+| `docs/current-architecture/governance/REPOSITORY-WIDE-COVERAGE-RECONCILIATION.md` | `6e77d7eb5e317dac85947d33ac60f3c3bd8ef988` |
+| `docs/current-architecture/governance/modules/infrastructure.md` | `2fe1c0faa8c552cbd48eaffef5f3ad2b6fdb225e` |
+| `docs/current-architecture/governance/modules/system-dependency-map.md` | `feb986a2c0d24fbaa25f7a44a97b37c3c1c906d9` |
+| `docs/current-architecture/webview-ui/MODULE-OVERVIEW.md` | `e076f26a6775239d23df31613d5ffd72624217fe` |
+| `docs/current-architecture/webview-ui/README.md` | `0b0bcb58301505f98d276268eaedc411927d46bc` |
+
+No test/build/runtime execution or source changes. This records the completed PR #4 publication, not the identity of this subsequent evidence-log append itself.
+
+
+## GOV-DEPMAP-005 — feature grouping and conditional removal impact (2026-12-14 Asia/Jakarta)
+
+Source/documentation snapshot main@d9f6d990956e64ddaf0d77b33abe7e0c20b8e3a0, tree 438a5eef83718cedbc4588d7f795799b41c42ba7, 934 entries/805 blobs, not truncated. Previous four module ledger comparison 630/630 at same HEAD, existing GOV-DEPMAP-002/003/004 and coverage publication reused. Original initial evidence draft recovered, retained in supporting ledger. Named source references from prior continuation and targeted rechecks consolidated into 97 reverse-consumer rows; 334 exact path/blob pairs classified with inferred group labels. 13 feature groups and conditional removal gates completed for named scope; historical five entry-point closure totals retained as DOC-RECORDED, full original adjacency not persisted; exhaustive reverse and actual bundle/runtime evidence OPEN. BUILD-015 assigned in Scripts Audit after checking existing BUILD IDs, ws manifest category corrected; no prior finding closed. No source/config/dependency, test/build/lint/Knip/package/runtime/CI operation. PR #2 untouched. Publication and tree/readback verification follow. Next: candidate-specific removal impact checks based on explicit target architecture and authorized technical baseline.

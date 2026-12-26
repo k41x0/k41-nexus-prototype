@@ -151,3 +151,28 @@ The per-file modes, byte sizes, line counts and SHAs are in [SCRIPTS-FILE-REFERE
 - **RUNTIME-REPRODUCED:** none.
 
 No tests, builds, lint, typecheck, generation, package, publish, browser, VS Code host or runtime experiments were executed. No source, script, package manifest, dependency or configuration was modified.
+
+
+## 7. BUILD-001–BUILD-007 remediation implementation snapshot
+
+**Branch:** `security/remediate-build-008-009`  
+**HEAD:** `4d29e1654b0d6a7bd3dacf3773e02265ab0069a1`  
+**Base:** current `main` at `110c2c8c0907c710ef4a559c1dd647e6dee135c4`  
+**Changed files:** `scripts/jsonl-viewer.html`, `scripts/asset-manager.html`, `scripts/build-allure-report.mjs`, `scripts/verify-npm-package.mjs`, `package.json`.
+
+- **BUILD-001:** event labels now pass untrusted tool/subagent names through `esc()` before HTML rendering. SOURCE-VERIFIED; browser exploit test not executed.
+- **BUILD-002:** group role now passes through `escHtml()` at the `innerHTML` sink. SOURCE-VERIFIED; browser exploit test not executed.
+- **BUILD-003:** imported group graphs are validated before assignment; duplicate IDs and cycles throw an input error. Proposed group graphs are checked before commit; recursive resolution also carries an ancestor set. SOURCE-VERIFIED; cyclic fixture and editor interaction not executed.
+- **BUILD-004:** grouped export leaf resolution filters `asset.discard`, matching ungrouped behavior. SOURCE-VERIFIED; export fixture not executed.
+- **BUILD-005:** the broken `import-tileset` npm script was removed because the referenced file is absent and no CLI contract/implementation exists. This removes a dead command; it does not implement import functionality. Manifest parse and package smoke remain unexecuted.
+- **BUILD-006:** Allure failure sets `process.exitCode` and allows `finally` to remove staged results. SOURCE-VERIFIED; forced failure/cleanup not executed.
+- **BUILD-007:** child stop now awaits close after SIGTERM and SIGKILL and throws if the process never closes. SOURCE-VERIFIED; process-stop race not reproduced.
+
+**Verification boundary:** all changed files re-fetched from the remediation branch; no tests, lint, format, typecheck, build, package, browser or runtime command executed. All seven findings remain OPEN pending executable regression verification.
+
+
+## GOV-DEPMAP-005 — feature grouping and conditional removal impact (2026-12-14 Asia/Jakarta)
+
+### BUILD-015 — Package required-file contract omits statusline and uninstall outputs
+
+**Severity:** Medium; **confidence:** High in static omission; **state:** OPEN. Former observation RCH-01. **Evidence:** main@d9f6d990956e64ddaf0d77b33abe7e0c20b8e3a0; `scripts/npm-package-contract.mjs:16–28,89–99` blob `329175a73e3bb2653dd7d2ada401492ecf3b5d4a`; `scripts/verify-vsix-package.mjs:11–17,39–48,53–77` blob `ed4d2e5476cfc6c7d3a9ec5865ecc3ee1e4f4803`; `scripts/verify-npm-package.mjs:128–146,170–219` blob `599b60cff9b10a22d06404d2b08e0c723baead15`; `scripts/npm-package-contract.test.mjs:18–42` blob `3ac82e5eabeab79799ca251f18829628198ff60f`; `package.json:35–45` and `esbuild.js:41–56,112–124` establish shipping/build intent. `statusLineInstaller.ts:68–71,139` consumes statusline output and manifest invokes `dist/uninstall.js` via vscode:uninstall. Required-file lists omit both outputs. Smoke checks inspect default hook, startup/SPA/assets or VS Code activation, not these specific lifecycle paths. **Trigger:** an artifact build/package regression omits either executable despite shipping intent. **Impact:** usage bridge or uninstall cleanup can fail without these specific inventory/smoke checks detecting omission. **Verification:** SOURCE-VERIFIED / STATIC-FINDING, no package execution or actual missing output established. Related A-10 is separate; BUILD-005 concerns absent source command, not this omission. **Closure:** require outputs in supported package contracts, negative missing-file fixtures, actual archive inspection and isolated authorized lifecycle smoke; if feature deliberately retired, reconcile manifests/installer/cleanup and tests instead. See [reachability evidence](TARGETED-REACHABILITY-EVIDENCE.md). PR #2 untouched; its historical BUILD-001–014 statuses retained.

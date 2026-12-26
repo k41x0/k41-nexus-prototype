@@ -36,3 +36,13 @@ Existing E2E-001/E2E-002 are cross-referenced for related process-stop and port-
 
 ## Cross-scope continuation
 The `.github/` and CI/release audit is now recorded separately in [GitHub CI/release module record](github-ci.md), with BUILD-008–BUILD-014. The latest GOV-GHCI-002 continuation expands the evidence for BUILD-009 to include `npm pack`/`prepack` execution while `id-token:write` is available; it does not create a new finding ID. This scripts record owns BUILD-001–BUILD-007; preserve all IDs and existing E2E/server/adapters/webview finding IDs. Runtime verification remains unauthorized.
+
+
+## 2026-12-12 — GOV-EVIDENCE-RECON-001
+
+BUILD-001–009 and BUILD-011–014: remediation implementation DOC-RECORDED and branch blob identities TREE-VERIFIED; unmerged, OPEN pending verification. BUILD-010: OPEN, administrator policy/settings evidence required; no source fix claimed. Main remains unchanged. Preserve all IDs and owning deep-audit closure gates.
+
+
+## GOV-DEPMAP-005 — feature grouping and conditional removal impact (2026-12-14 Asia/Jakarta)
+
+BUILD-015 OPEN (package validators omit statusline/uninstall required outputs), owned by [Scripts Audit](../../SCRIPTS-AUDIT.md). SOURCE-VERIFIED static observation, no artifact failure established. Existing 14/14 static file review preserved; BUILD-001–007 unchanged. No fixes or execution.

@@ -1,6 +1,6 @@
 # Webview UI — Deep Static Audit
 
-**Status:** IN PROGRESS — not approved as complete.  
+**Status:** STATIC FILE AUDIT CLOSED — documented static findings and runtime verification remain OPEN as separate follow-up scope.  
 **Repository:** K41-Origin/k41-nexus-prototype  
 **Historical baseline:** 4dd14d612fd37d89ffbbc977959f572395c4eec8  
 **Latest source verification:** `main@b1104a808cf70382c2bd14a94d372d907a500cda` (tree `97940dabd84264b6281917b11928ebae6156752c`, `truncated=false`).  
@@ -704,7 +704,7 @@ The blob SHA for every row is recorded in [FILE-REFERENCE.md](FILE-REFERENCE.md)
 
 1. Continue the ClientMessage/ServerMessage producer-consumer trace through UI, adapter and server, focusing on field-level validation, authorization, persistence, side effects and handshake ordering. Reuse `WV-C08`, `WV-APP-01`, `WV-RESYNC-01` and `WV-TR-01`; do not duplicate them.
 2. Continue targeted lifecycle/disposal/reconnect analysis across webview, adapter and server.
-3. Retrieve the unverified font binary internals when available; preserve the 143 assets as header/signature-level evidence only.
+3. Font audit item closed by scope acceptance (not technical validation); preserve the 143 other binary assets at their recorded validation levels.
 4. Test execution remains unauthorized and open; request explicit authorization before running tests or other dynamic checks.
 
 
@@ -905,3 +905,53 @@ Selected source blobs fetched from `main`: `core/asyncapi.yaml` ff1247118819fe68
 - Static only. No tests, builds, lint, typecheck, browser/VS Code runtime, WebSocket drop/reconnect, PTY attach, fault injection or multi-client experiment was executed. No application source, test, asset, dependency or config was modified.
 - The complete recursive tree was freshly retrieved in this session: 856 entries, 739 blobs, 117 trees, `truncated=false`. This supersedes the GOV-WEBVIEW-011 note that a fresh tree retrieval was unavailable at that earlier time; that historical note is not erased.
 - Next: resolve the intended offline command policy and snapshot ordering through design evidence, then obtain explicit authorization for targeted runtime reproduction. Preserve WV-RESYNC-01/02, WV-APP-01, WV-TR-01, WV-PROTO-01/02/03 and A-03/A-05/A-06/F-01/F-03/F-05. Do not repeat the 34-message field matrix.
+
+
+## 17. Font audit disposition — closed by scope acceptance (2026-11-26)
+
+**Disposition: CLOSED BY SCOPE ACCEPTANCE — NOT TECHNICALLY VERIFIED.**
+
+The user explicitly accepted treating `webview-ui/public/fonts/FSPixelSansUnicode-Regular.ttf` as a font asset and requested closure of this audit item without further internal validation. The recorded asset identity remains:
+
+- Tree path: `webview-ui/public/fonts/FSPixelSansUnicode-Regular.ttf`
+- Blob SHA: `767a03d1f7417bbfdde1b42ce580b7dcdbd2cc9e`
+- Recorded size: 1,077,160 bytes
+
+The prior retrieval attempts did not provide the binary bytes needed for internal parsing. Accordingly, no claim is made about SFNT structure, table bounds/checksums, name records, cmap coverage, glyph integrity, parser acceptance or browser rendering. The closure is an explicit reduction of audit scope and acceptance of the residual uncertainty, not a SOURCE-VERIFIED or RUNTIME-REPRODUCED result.
+
+Reopen this item only if font integrity, provenance, Unicode coverage or runtime rendering becomes an explicit requirement. This disposition does not alter the separate 143 binary-asset validation boundary or other webview runtime gaps.
+
+
+## 18. Full binary decode continuation — GOV-ASSET-CRC-002 (2026-11-26)
+
+**Current tree and identity reconciliation — TREE-VERIFIED:** `main@23ff5a79578d91960fac8e3c00113c733bd37352`; recursive tree `eb64051f24732382c0d5c1d4a43261f2681d1ad2`, `truncated=false`. The asset scope contains 143 paths (141 PNG, one JPEG, one ICO). All 143 path/blob-SHA/size records match FILE-REFERENCE. Comparing with prior baseline tree `97940dabd84264b6281917b11928ebae6156752c` found zero changed asset blobs.
+
+**Existing binary evidence carries forward:** all 132 unique PNG blobs / 141 paths have chunk CRC and structural verification recorded in GOV-ASSET-CRC-001; ICO directory and its three embedded PNG chunk CRCs are verified; JPEG SOI/SOF0/SOS/EOI markers and dimensions are verified.
+
+**Additional single-file probe:** a custom zlib/PNG scanline decoder consumed `webview-ui/public/apple-touch-icon-precomposed.png` (SHA `9d7154cbc4ef79c2cf08efa054120c9886c38fdf`): 256×256 RGBA8, 256 rows and 65,536 pixels; no zlib checksum, scanline length or filter error was raised. This is limited programmatic evidence for one unique PNG blob, not a substitute for an independent standards-compliant decoder.
+
+**Still OPEN — full validation:** all 132 unique PNG IDAT streams have not been decompressed and reconstructed; JPEG entropy-coded pixels have not been decoded; ICO embedded image pixels have not been decoded; no browser/runtime rendering test was performed. The current environment lacks a local repository checkout and a complete binary-decoder workflow for the entire set. The next verification requires a local checkout or binary archive and a standards-compliant decoder, with exact versions and per-blob results recorded.
+
+No asset or application source was modified. No test suite, build or browser runtime was executed.
+
+
+## 19. Binary display assets — closed by scope acceptance (GOV-ASSET-SCOPE-003, 2026-11-26)
+
+**Disposition: CLOSED BY SCOPE ACCEPTANCE — VISUAL/PRESENTATION-ONLY ASSETS.** The user explicitly directed that the 143 binary assets be treated as display-only assets, using the same scope-acceptance disposition as `FSPixelSansUnicode-Regular.ttf`. The scope comprises 141 PNG paths (132 unique blobs), one JPEG and one ICO. This closes the requested asset-audit workstream without requiring full pixel decoding or browser/runtime rendering.
+
+**Evidence retained, without promotion:** TREE-VERIFIED path/blob-SHA/size reconciliation is recorded in GOV-ASSET-CRC-002; all 132 unique PNG blobs have recorded chunk structure/CRC checks; ICO directory bounds and three embedded PNG chunk CRCs were checked; JPEG marker structure and dimensions were checked; one PNG passed a custom single-file zlib/scanline probe. None of these records establishes complete decoding/rendering of all assets. `webview-ui/public/assets/pets/gitcat/pet.png` retains its recorded two-byte trailing-zero observation after IEND.
+
+**Acceptance boundary:** this is DOC-RECORDED scope acceptance, not SOURCE-VERIFIED pixel correctness, TEST-EXECUTED, or RUNTIME-REPRODUCED rendering. Full PNG IDAT/scanline decoding, JPEG entropy decoding, ICO embedded pixel decoding, pixel-content inspection and browser/runtime loading are removed from the required audit exit criteria. Reopen only if pixel integrity, provenance, visual fidelity/accessibility or runtime rendering becomes an explicit requirement. JSON layout/manifest validation and asset-consumer mapping remain separately scoped.
+
+No binary asset or application source was modified. No tests, build, lint, typecheck or runtime experiment was executed as part of this disposition.
+
+
+## 20. Webview file audit closure — GOV-WEBVIEW-CLOSE-001 (2026-11-26)
+
+**Disposition: AUDIT CLOSED — STATIC FILE AUDIT COMPLETE.** Current canonical verification snapshot is `main@2e35f6df56d32a528c13a9d2f5d65e5db470c644`; recursive tree SHA `dc626a57bc6e0afe64a1dae78e90302adf99af47`, 933 entries, `truncated=false`. The webview subtree contains 459 blobs. A fresh path/blob-SHA comparison against `FILE-REFERENCE.md` found 459/459 matches, zero missing, zero extra and zero SHA mismatches. Comparison of all 425 source-tree blobs across `core/src/`, `server/src/`, `webview-ui/src/`, `adapters/` and `scripts/` against the earlier source snapshot `main@b1104a808cf70382c2bd14a94d372d907a500cda` found zero added, removed or changed blobs; the current webview 459-file ledger also has zero changed identities against its recorded baseline.
+
+**Final ledger distribution (459 paths):** 261 `REVIEWED`; 54 `TEST-INVENTORIED` (assertion-level inspection, not execution); 143 binary display paths `CLOSED BY SCOPE ACCEPTANCE`; one TTF `CLOSED BY SCOPE ACCEPTANCE`. The TTF ledger label was aligned with its already-recorded governance decision. No `FETCHED / INVENTORIED`, `REVIEWED REPORTED` or other file-level review gap remains.
+
+**Closure boundary:** this closes the webview file-audit workstream, not every known technical finding or runtime verification. Preserve `WV-RESYNC-01/02`, `WV-APP-01`, `WV-TR-01`, `WV-PROTO-01/02/03`, `WV-C08/F-08`, `WV-VITE-01`, `WV-C03/WV-C06`, `WV-C12`–`WV-C17` and `WV-TEST-01` with their existing states. Browser, reconnect, cross-client, test execution and other runtime evidence remain separate follow-up work and do not reopen the completed file audit unless a source SHA changes or a new file-level question is raised.
+
+No application source, test, asset, package or configuration file changed. No tests, build, lint, typecheck, browser/VS Code runtime or network experiment was executed.
